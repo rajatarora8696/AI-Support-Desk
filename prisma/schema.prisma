@@ -1,0 +1,36 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model TicketAssignment {
+  id         Int      @id @default(autoincrement())
+  ticketId   String
+  assignedTo String
+  assignedAt DateTime @default(now())
+
+  @@index([ticketId])
+  @@index([assignedTo])
+}
+
+model ProcessingHistory {
+  id          Int      @id @default(autoincrement())
+  ticketId    String
+  jobType     String
+  status      String
+  error       String?
+  processedAt DateTime @default(now())
+
+  @@index([ticketId])
+  @@index([status])
+}
