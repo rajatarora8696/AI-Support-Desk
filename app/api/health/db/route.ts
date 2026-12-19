@@ -1,7 +1,10 @@
-import { NextResponse } from "next/server";
+// import { NextResponse } from "next/server";
 import { connectMongoDB } from "@/lib/mongodb";
 import { prisma } from "@/lib/prisma";
 import { redis } from "@/lib/redis";
+
+import { NextRequest, NextResponse } from "next/server";
+
 
 // export const runtime = "nodejs";
 
@@ -38,3 +41,37 @@ export async function GET() {
     );
   }
 }
+
+// export async function registerUser(data: RegisterInput) {
+//   // Connect to MongoDB
+//   await connectMongoDB();
+
+//   // Check whether the email already exists
+//   const existingUser = await User.findOne({
+//     email: data.email.toLowerCase(),
+//   });
+
+//   if (existingUser) {
+//     throw new Error("Email already registered");
+//   }
+
+//   // Hash the password before saving
+//   const hashedPassword = await bcrypt.hash(data.password, 12);
+
+//   // Create new user
+//   const user = await User.create({
+//     name: data.name,
+//     email: data.email.toLowerCase(),
+//     password: hashedPassword,
+//     role: "customer",
+//   });
+
+//   // Never return the password to the API caller
+//   return {
+//     id: user._id.toString(),
+//     name: user.name,
+//     email: user.email,
+//     role: user.role,
+//     createdAt: user.createdAt,
+//   };
+// }
